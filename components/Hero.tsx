@@ -1,21 +1,64 @@
 export default function Hero() {
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center">
-  <section className="text-center px-6">
-    <h1 className="text-6xl md:text-8xl font-bold leading-tight">
-      Every Moment
-      <br />
-      Deserves To Be Printed.
-    </h1>
+    <main
+  id="home"
+  className="relative min-h-screen bg-cover bg-[center_right] bg-no-repeat text-white flex items-center justify-center px-6 pt-20"
+  style={{ backgroundImage: "url('/images/hero.jpg')" }}
+>
+    <div className="absolute inset-0 bg-black/70"></div>
+      <section className="relative z-10 w-full max-w-7xl mx-auto px-6 min-h-[80vh] flex items-center">
+        <div className="max-w-2xl text-left lg:ml-24 flex flex-col gap-8">
+        <p className="mt-16 uppercase tracking-[0.4em] text-gray-300 text-sm">
+          Premium Retro Photo Booth
+        </p>
 
-    <p className="mt-8 text-gray-400 text-xl max-w-2xl mx-auto">
-      Odisha's Premium Retro Photo Booth Experience.
-    </p>
+       <h1 className="font-serif text-5xl md:text-6xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+          <span className="block text-white">
+             Every Moment
+          </span>
 
-    <button className="mt-10 rounded-full bg-white text-black px-8 py-4 font-semibold hover:scale-105 transition duration-300">
-      Coming Soon
+          <span className="block text-[#D4AF37] italic">
+             Deserves to
+          </span>
+
+          <span className="block text-white">
+            Be Printed.
+          </span>
+        </h1>
+
+       <p className="text-gray-200 text-lg md:text-xl max-w-2xl leading-9 font-light tracking-wide">
+          Capture unforgettable moments with premium instant photo strips,
+          digital memories, and a nostalgic retro experience.
+        </p>
+
+        <div className="mt-20 inline-flex flex-col">
+  <div className="flex gap-5">
+    <button type="button" className="rounded-full bg-white text-black px-8 py-5 font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">
+      Book Now
     </button>
-  </section>
-</main>
+
+    <a
+      href="#gallery"
+      className="rounded-full border border-white px-8 py-5 cursor-pointer transition-all duration-300 hover:bg-white hover:text-black hover:shadow-xl"
+    >
+      Explore
+    </a>
+  </div>
+
+  <a
+  href="#gallery"
+  className="mt-10 self-center flex flex-col items-center text-gray-300 hover:text-white transition"
+>
+  <span className="animate-bounce text-2xl">↓</span>
+
+  <p className="mt-2 text-sm tracking-wide text-center">
+    Scroll to Explore
+  </p>
+</a>
+</div>
+        </div>
+        
+      </section>
+    </main>
   );
 }
