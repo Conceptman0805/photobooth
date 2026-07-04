@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Gallery from "@/components/Gallery";
 import Experiences from "@/components/Experiences";
 
@@ -8,39 +8,22 @@ export default function GalleryExperiencesSlider() {
   const [activePage, setActivePage] = useState<"gallery" | "experiences">(
     "gallery"
   );
-  const ignoreProgrammaticScroll = useRef(false);
 
   useEffect(() => {
     const showGallery = () => {
-      ignoreProgrammaticScroll.current = true;
       setActivePage("gallery");
-      window.setTimeout(() => {
-        ignoreProgrammaticScroll.current = false;
-      }, 800);
     };
 
     const showExperiences = () => {
-      ignoreProgrammaticScroll.current = true;
       setActivePage("experiences");
-      window.setTimeout(() => {
-        ignoreProgrammaticScroll.current = false;
-      }, 800);
     };
 
     window.addEventListener("show-gallery", showGallery);
     window.addEventListener("show-experiences", showExperiences);
 
-    const handleWheel = () => {
-      if (ignoreProgrammaticScroll.current) return;
-      setActivePage("gallery");
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: true });
-
     return () => {
       window.removeEventListener("show-gallery", showGallery);
       window.removeEventListener("show-experiences", showExperiences);
-      window.removeEventListener("wheel", handleWheel);
     };
   }, []);
 
@@ -83,6 +66,29 @@ export default function GalleryExperiencesSlider() {
             <span className="inline-block animate-arrow-left">←</span>
           </button>
         </div>
+      </div>
+      <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/60 px-4 py-3 backdrop-blur-sm">
+        <button
+          type="button"
+          onClick={() => setActivePage("gallery")}
+          aria-label="Open Gallery"
+          className={`h-2.5 rounded-sm transition-all duration-300 ${
+            activePage === "gallery"
+              ? "w-10 bg-[#D4AF37]"
+              : "w-6 bg-white/30 hover:bg-white/60"
+          }`}
+        />
+
+        <button
+          type="button"
+          onClick={() => setActivePage("experiences")}
+          aria-label="Open Experiences"
+          className={`h-2.5 rounded-sm transition-all duration-300 ${
+            activePage === "experiences"
+              ? "w-10 bg-[#D4AF37]"
+              : "w-6 bg-white/30 hover:bg-white/60"
+          }`}
+        />
       </div>
     </section>
   );

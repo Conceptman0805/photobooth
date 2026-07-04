@@ -5,8 +5,17 @@ import { useEffect, useState } from "react";
 export default function HowItWorks() {
     const [flippedCard, setFlippedCard] = useState<number | null>(null);
   const [zoomProgress, setZoomProgress] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [mobileEntered, setMobileEntered] = useState(false);
 
   useEffect(() => {
+    const updateViewportMode = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
+
+    updateViewportMode();
+    window.addEventListener("resize", updateViewportMode);
+
     const closeFlippedCards = () => {
       setFlippedCard(null);
     };
@@ -14,6 +23,17 @@ export default function HowItWorks() {
     const handleScroll = () => {
       const section = document.getElementById("how-it-works");
       if (!section) return;
+
+      if (window.innerWidth < 1024) {
+        const rect = section.getBoundingClientRect();
+        const isEntering = rect.top < window.innerHeight * 0.85;
+        setMobileEntered(isEntering);
+
+        const hasLeftSection =
+          rect.bottom <= 0 || rect.top >= window.innerHeight;
+        if (hasLeftSection) setFlippedCard(null);
+        return;
+      }
 
       const rect = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
@@ -37,21 +57,24 @@ export default function HowItWorks() {
       window.removeEventListener("show-gallery", closeFlippedCards);
       window.removeEventListener("show-experiences", closeFlippedCards);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateViewportMode);
     };
   }, []);
   const contentScale = 1.28 - zoomProgress * 0.28;
   const contentOpacity = 0.65 + zoomProgress * 0.35;
+  const responsiveScale = isDesktop ? contentScale : mobileEntered ? 1 : 1.08;
+  const responsiveOpacity = isDesktop ? contentOpacity : mobileEntered ? 1 : 0;
   return (
     <section
   id="how-it-works"
-  className="relative h-[160vh] bg-black text-white"
+  className="relative bg-black text-white lg:h-[160vh]"
 >
-      <div className="sticky top-0 h-screen overflow-hidden px-6 py-12 flex items-center">
+      <div className="px-6 py-24 lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden lg:py-12 lg:flex lg:items-center">
         <div
-          className="max-w-7xl mx-auto w-full will-change-transform"
+          className="max-w-7xl mx-auto w-full will-change-transform transition-[transform,opacity] duration-700 ease-out lg:duration-300"
           style={{
-            transform: `scale(${contentScale})`,
-            opacity: contentOpacity,
+            transform: `scale(${responsiveScale})`,
+            opacity: responsiveOpacity,
             transformOrigin: "center center",
           }}
         >
@@ -68,9 +91,9 @@ export default function HowItWorks() {
           instant printed memories. The entire experience is fully automated.
         </p>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
   <div
-  className="h-[400px] cursor-pointer [perspective:1000px]"
+  className="h-[360px] cursor-pointer [perspective:1000px] sm:h-[400px]"
   onClick={() => setFlippedCard(flippedCard === 0 ? null : 0)}
 >
   <div
@@ -114,7 +137,7 @@ export default function HowItWorks() {
 </div>
 
 <div
-  className="h-[400px] cursor-pointer [perspective:1000px]"
+  className="h-[360px] cursor-pointer [perspective:1000px] sm:h-[400px]"
   onClick={() => setFlippedCard(flippedCard === 1 ? null : 1)}
 >
   <div
@@ -160,7 +183,7 @@ export default function HowItWorks() {
   </div>
 </div>
   <div
-  className="h-[400px] cursor-pointer [perspective:1000px]"
+  className="h-[360px] cursor-pointer [perspective:1000px] sm:h-[400px]"
   onClick={() => setFlippedCard(flippedCard === 2 ? null : 2)}
 >
   <div
@@ -207,7 +230,7 @@ export default function HowItWorks() {
 </div>
 
   <div
-  className="h-[400px] cursor-pointer [perspective:1000px]"
+  className="h-[360px] cursor-pointer [perspective:1000px] sm:h-[400px]"
   onClick={() => setFlippedCard(flippedCard === 3 ? null : 3)}
 >
   <div
@@ -253,7 +276,7 @@ export default function HowItWorks() {
   </div>
 </div>
         </div>
-        <div className="sticky bottom-6 z-30 mt-6 flex justify-center pointer-events-none">
+        <div className="mt-10 flex justify-center pointer-events-none lg:sticky lg:bottom-6 lg:z-30 lg:mt-6">
           <button
             type="button"
             onClick={() => {
