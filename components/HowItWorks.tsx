@@ -34,9 +34,9 @@ export default function HowItWorks() {
   }, []);
   return (
     <section
-      id="how-it-works"
-      className="min-h-screen bg-black text-white px-6 py-12"
-    >
+  id="how-it-works"
+  className="min-h-screen bg-black text-white px-6 py-12"
+>
       <div className="max-w-7xl mx-auto">
         <p className="uppercase tracking-[0.4em] text-[#D4AF37] text-sm">
           Simple. Private. Automated.
@@ -236,7 +236,7 @@ export default function HowItWorks() {
   </div>
 </div>
         </div>
-        <div className="mt-6 flex justify-center">
+        <div className="sticky bottom-6 z-30 mt-6 flex justify-center pointer-events-none">
           <button
             type="button"
             onClick={() => {
@@ -247,7 +247,7 @@ export default function HowItWorks() {
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             aria-label="Scroll to Gallery"
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
+            className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
           >
             ↓
           </button>

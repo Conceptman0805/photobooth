@@ -1,3 +1,5 @@
+"use client";
+
 export default function Hero() {
   return (
     <main
@@ -50,8 +52,22 @@ export default function Hero() {
     </a>
   </div>
 
-  <a
-  href="#how-it-works"
+  <button
+  type="button"
+  onClick={() => {
+    const section = document.getElementById("how-it-works");
+
+    if (section) {
+      const navbarOffset = 80;
+      const sectionTop =
+        section.getBoundingClientRect().top + window.scrollY - navbarOffset;
+
+      window.scrollTo({
+        top: sectionTop,
+        behavior: "smooth",
+      });
+    }
+  }}
   className="mt-4 self-center flex flex-col items-center text-gray-300 hover:text-white transition"
 >
   <span className="animate-bounce text-2xl">↓</span>
@@ -59,7 +75,7 @@ export default function Hero() {
   <p className="mt-2 text-sm tracking-wide text-center">
     Scroll to Explore
   </p>
-</a>
+</button>
 </div>
         </div>
         

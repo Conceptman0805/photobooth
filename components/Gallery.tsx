@@ -6,7 +6,7 @@ export default function Gallery() {
 >
       <div className="max-w-7xl mx-auto">
 
-        <p className="uppercase tracking-[0.3em] text-gray-400 text-sm">
+        <p className="uppercase tracking-[0.3em] text-[#D4AF37] text-sm">
           Gallery
         </p>
 
