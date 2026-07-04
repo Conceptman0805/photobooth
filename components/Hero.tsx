@@ -43,13 +43,19 @@ export default function Hero() {
        Find a Booth
    </a>
 
-    <a
-      href="#experiences"
+    <button
+      type="button"
+      onClick={() => {
+        window.dispatchEvent(new CustomEvent("show-experiences"));
+
+        document
+          .getElementById("gallery-experiences-slider")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }}
       className="rounded-full border border-white px-8 py-5 cursor-pointer transition-all duration-300 hover:bg-white hover:text-black hover:shadow-xl"
     >
-     See Experiences
-      
-    </a>
+      See Experiences
+    </button>
   </div>
 
   <button

@@ -49,7 +49,7 @@ export default function GalleryExperiencesSlider() {
             aria-label="Open Experiences"
             className="absolute right-6 top-1/2 z-20 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
           >
-            →
+            <span className="inline-block animate-arrow-right">→</span>
           </button>
         </div>
 
@@ -63,7 +63,7 @@ export default function GalleryExperiencesSlider() {
             aria-label="Return to Gallery"
             className="absolute left-6 top-1/2 z-20 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
           >
-            ←
+            <span className="inline-block animate-arrow-left">←</span>
           </button>
         </div>
       </div>

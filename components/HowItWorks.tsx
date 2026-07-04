@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 export default function HowItWorks() {
     const [flippedCard, setFlippedCard] = useState<number | null>(null);
+  const [zoomProgress, setZoomProgress] = useState(0);
 
   useEffect(() => {
     const closeFlippedCards = () => {
@@ -15,6 +16,11 @@ export default function HowItWorks() {
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const rawProgress = (viewportHeight - rect.top) / viewportHeight;
+      const progress = Math.min(Math.max(rawProgress, 0), 1);
+      setZoomProgress(progress);
+
       const hasLeftSection = rect.bottom <= 0 || rect.top >= window.innerHeight;
 
       if (hasLeftSection) {
@@ -24,6 +30,7 @@ export default function HowItWorks() {
 
     window.addEventListener("show-gallery", closeFlippedCards);
     window.addEventListener("show-experiences", closeFlippedCards);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -32,12 +39,22 @@ export default function HowItWorks() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+  const contentScale = 1.28 - zoomProgress * 0.28;
+  const contentOpacity = 0.65 + zoomProgress * 0.35;
   return (
     <section
   id="how-it-works"
-  className="min-h-screen bg-black text-white px-6 py-12"
+  className="relative h-[160vh] bg-black text-white"
 >
-      <div className="max-w-7xl mx-auto">
+      <div className="sticky top-0 h-screen overflow-hidden px-6 py-12 flex items-center">
+        <div
+          className="max-w-7xl mx-auto w-full will-change-transform"
+          style={{
+            transform: `scale(${contentScale})`,
+            opacity: contentOpacity,
+            transformOrigin: "center center",
+          }}
+        >
         <p className="uppercase tracking-[0.4em] text-[#D4AF37] text-sm">
           Simple. Private. Automated.
         </p>
@@ -73,7 +90,7 @@ export default function HowItWorks() {
       </p>
 
       <p className="absolute bottom-8 text-sm text-[#D4AF37]">
-        Click to learn more →
+        <span className="inline-block absolute-bounce">Click to learn more →</span>
       </p>
     </div>
 
@@ -249,8 +266,9 @@ export default function HowItWorks() {
             aria-label="Scroll to Gallery"
             className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
           >
-            ↓
+            <span className="inline-block animate-bounce">↓</span>
           </button>
+        </div>
         </div>
       </div>
     </section>
