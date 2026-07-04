@@ -8,7 +8,7 @@ export default function Hero() {
     <div className="absolute inset-0 bg-black/70"></div>
       <section className="relative z-10 w-full max-w-7xl mx-auto px-6 min-h-[80vh] flex items-center">
         <div className="max-w-2xl text-left lg:ml-24 flex flex-col gap-8">
-        <p className="mt-16 uppercase tracking-[0.4em] text-[#D4AF37]-300 text-sm">
+        <p className="mt-16 uppercase tracking-[0.4em] text-[#D4AF37] text-sm">
           Premium Retro Photo Booth
         </p>
 

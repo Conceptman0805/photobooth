@@ -1,9 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function HowItWorks() {
     const [flippedCard, setFlippedCard] = useState<number | null>(null);
+
+  useEffect(() => {
+    const closeFlippedCards = () => {
+      setFlippedCard(null);
+    };
+
+    const handleScroll = () => {
+      const section = document.getElementById("how-it-works");
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const hasLeftSection = rect.bottom <= 0 || rect.top >= window.innerHeight;
+
+      if (hasLeftSection) {
+        setFlippedCard(null);
+      }
+    };
+
+    window.addEventListener("show-gallery", closeFlippedCards);
+    window.addEventListener("show-experiences", closeFlippedCards);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("show-gallery", closeFlippedCards);
+      window.removeEventListener("show-experiences", closeFlippedCards);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   return (
     <section
       id="how-it-works"
