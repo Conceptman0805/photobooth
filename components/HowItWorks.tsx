@@ -1,0 +1,217 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export default function HowItWorks({ resetKey }: { resetKey?: number }) {
+    const [flippedCard, setFlippedCard] = useState<number | null>(null);
+    useEffect(() => {
+  setFlippedCard(null);
+}, [resetKey]);
+  return (
+    <section
+      id="how-it-works"
+      className="min-h-screen bg-black text-white px-6 py-24"
+    >
+      <div className="max-w-7xl mx-auto">
+        <p className="uppercase tracking-[0.4em] text-[#D4AF37] text-sm">
+          Simple. Private. Automated.
+        </p>
+
+        <h2 className="mt-6 font-serif text-4xl md:text-5xl font-bold">
+          How It Works
+        </h2>
+
+        <p className="mt-6 max-w-2xl text-gray-300 text-lg leading-8">
+          Walk in, choose your experience, capture your moments, and take home
+          instant printed memories. The entire experience is fully automated.
+        </p>
+
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+  <div
+  className="h-[400px] cursor-pointer [perspective:1000px]"
+  onClick={() => setFlippedCard(flippedCard === 0 ? null : 0)}
+>
+  <div
+    className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
+      flippedCard === 0 ? "[transform:rotateY(180deg)]" : ""
+    }`}
+  >
+    {/* Front */}
+    <div className="absolute inset-0 rounded-2xl border border-white/10 bg-white/5 p-8 [backface-visibility:hidden]">
+      <span className="text-[#D4AF37] text-sm font-semibold">01</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">Walk In</h3>
+
+      <p className="mt-4 text-gray-300 leading-7 ">
+        Visit your nearest FrameLab booth. No appointment or photographer
+        needed.
+      </p>
+
+      <p className="absolute bottom-8 text-sm text-[#D4AF37]">
+        Click to learn more →
+      </p>
+    </div>
+
+    {/* Back */}
+   <div className="absolute inset-0 rounded-2xl border border-gray-200 bg-white text-black p-8 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <span className="text-[#D4AF37] text-sm font-semibold">01</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">Visit FrameLab</h3>
+
+            <p className="mt-4 text-black-700 leading-7 pb-14">
+        Find your nearest FrameLab location and walk in whenever you're ready.
+        The experience is completely self-service, so no photographer or staff
+        assistance is required.
+      </p>
+
+            <p className="absolute bottom-6 left-8 text-sm font-semibold text-[#8B6914]">
+        ← Click to go back
+      </p>
+    </div>
+  </div>
+</div>
+
+<div
+  className="h-[400px] cursor-pointer [perspective:1000px]"
+  onClick={() => setFlippedCard(flippedCard === 1 ? null : 1)}
+>
+  <div
+    className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
+      flippedCard === 1 ? "[transform:rotateY(180deg)]" : ""
+    }`}
+  >
+    {/* Front */}
+    <div className="absolute inset-0 rounded-2xl border border-white/10 bg-white/5 p-8 [backface-visibility:hidden]">
+      <span className="text-[#D4AF37] text-sm font-semibold">02</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">
+        Choose Your Experience
+      </h3>
+
+      <p className="mt-4 text-gray-300 leading-7">
+        Pick your preferred photo strip or newspaper-style print experience.
+      </p>
+
+      <p className="absolute bottom-8 text-sm text-[#D4AF37]">
+        Click to learn more →
+      </p>
+    </div>
+
+    {/* Back */}
+    <div className="absolute inset-0 rounded-2xl border border-gray-200 bg-white text-black p-8 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <span className="text-[#D4AF37] text-sm font-semibold">02</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">
+        Pick Your Style
+      </h3>
+
+      <p className="mt-4 text-black-700 leading-7 pb-14">
+        Choose the experience you want at the booth, from classic photo strips
+        to our newspaper-style print. Select the option and quantity that suits
+        you before starting your photo session.
+      </p>
+
+      <p className="absolute bottom-6 left-8 text-sm font-semibold text-[#8B6914]">
+        ← Click to go back
+      </p>
+    </div>
+  </div>
+</div>
+  <div
+  className="h-[400px] cursor-pointer [perspective:1000px]"
+  onClick={() => setFlippedCard(flippedCard === 2 ? null : 2)}
+>
+  <div
+    className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
+      flippedCard === 2 ? "[transform:rotateY(180deg)]" : ""
+    }`}
+  >
+    {/* Front */}
+    <div className="absolute inset-0 rounded-2xl border border-white/10 bg-white/5 p-8 [backface-visibility:hidden]">
+      <span className="text-[#D4AF37] text-sm font-semibold">03</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">Strike a Pose</h3>
+
+      <p className="mt-4 text-gray-300 leading-7">
+        Step in, pose your way, and capture your moments in complete privacy.
+      </p>
+
+      <p className="absolute bottom-8 text-sm text-[#D4AF37]">
+        Click to learn more →
+      </p>
+    </div>
+
+    {/* Back */}
+<div className="absolute inset-0 rounded-2xl border border-gray-200 bg-white text-black p-8 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+  <span className="text-[#D4AF37] text-sm font-semibold">
+    03
+  </span>
+
+  <h3 className="mt-6 text-2xl font-semibold">
+    Capture Your Moments
+  </h3>
+
+  <p className="mt-4 text-black-700 leading-7">
+    Step inside the booth and capture your moments your way. Pose alone or
+    with friends and enjoy a private, relaxed experience without a
+    photographer directing you.
+  </p>
+
+  <p className="absolute bottom-6 left-8 text-sm font-semibold text-[#8B6914]">
+    ← Click to go back
+  </p>
+</div>
+  </div>
+</div>
+
+  <div
+  className="h-[400px] cursor-pointer [perspective:1000px]"
+  onClick={() => setFlippedCard(flippedCard === 3 ? null : 3)}
+>
+  <div
+    className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
+      flippedCard === 3 ? "[transform:rotateY(180deg)]" : ""
+    }`}
+  >
+    {/* Front */}
+    <div className="absolute inset-0 rounded-2xl border border-white/10 bg-white/5 p-8 [backface-visibility:hidden]">
+      <span className="text-[#D4AF37] text-sm font-semibold">04</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">
+        Print & Take Home
+      </h3>
+
+      <p className="mt-4 text-gray-300 leading-7">
+        Receive your printed memories instantly and take them home with you.
+      </p>
+
+      <p className="absolute bottom-8 text-sm text-[#D4AF37]">
+        Click to learn more →
+      </p>
+    </div>
+
+    {/* Back */}
+    <div className="absolute inset-0 rounded-2xl border border-gray-200 bg-white text-black p-8 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <span className="text-[#D4AF37] text-sm font-semibold">04</span>
+
+      <h3 className="mt-6 text-2xl font-semibold">
+        Take Home Your Memories
+      </h3>
+
+      <p className="mt-4 text-black-700 leading-7">
+        Once your session is complete, your selected photo prints are produced
+        instantly. Collect your memories, take them home, and keep the moments
+        that matter.
+      </p>
+
+      <p className="absolute bottom-6 left-8 text-sm font-semibold text-[#8B6914]">
+        ← Click to go back
+      </p>
+    </div>
+  </div>
+</div>
+</div>
+      </div>
+    </section>
+  );
+}

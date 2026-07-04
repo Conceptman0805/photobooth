@@ -3,7 +3,7 @@ export default function Hero() {
     <main
   id="home"
   className="relative min-h-screen bg-cover bg-[center_right] bg-no-repeat text-white flex items-center justify-center px-6 pt-20"
-  style={{ backgroundImage: "url('/images/hero.jpg')" }}
+  style={{ backgroundImage: "url('/images/Hero.jpg')" }}
 >
     <div className="absolute inset-0 bg-black/70"></div>
       <section className="relative z-10 w-full max-w-7xl mx-auto px-6 min-h-[80vh] flex items-center">
@@ -27,27 +27,32 @@ export default function Hero() {
         </h1>
 
        <p className="text-gray-200 text-lg md:text-xl max-w-2xl leading-9 font-light tracking-wide">
-          Capture unforgettable moments with premium instant photo strips,
-          digital memories, and a nostalgic retro experience.
-        </p>
+          Step into a fully automated self-photo booth, capture your moments,
+          and take home instant printed memories. No photographer. No waiting.
+          Just you and your moments.
+       </p>
 
-        <div className="mt-20 inline-flex flex-col">
+        <div className="mt-15 inline-flex flex-col">
   <div className="flex gap-5">
-    <button type="button" className="rounded-full bg-white text-black px-8 py-5 font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl">
-      Book Now
-    </button>
+    <a
+       href="#locations"
+       className="rounded-full bg-white text-black px-8 py-5 font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
+    >
+       Find a Booth
+   </a>
 
     <a
-      href="#gallery"
+      href="#experiences"
       className="rounded-full border border-white px-8 py-5 cursor-pointer transition-all duration-300 hover:bg-white hover:text-black hover:shadow-xl"
     >
-      Explore
+     See Experiences
+      
     </a>
   </div>
 
   <a
-  href="#gallery"
-  className="mt-10 self-center flex flex-col items-center text-gray-300 hover:text-white transition"
+  href="#how-it-works"
+  className="mt-4 self-center flex flex-col items-center text-gray-300 hover:text-white transition"
 >
   <span className="animate-bounce text-2xl">↓</span>
 
