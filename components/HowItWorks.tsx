@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-export default function HowItWorks({ resetKey }: { resetKey?: number }) {
+export default function HowItWorks() {
     const [flippedCard, setFlippedCard] = useState<number | null>(null);
-    useEffect(() => {
-  setFlippedCard(null);
-}, [resetKey]);
   return (
     <section
       id="how-it-works"
-      className="min-h-screen bg-black text-white px-6 py-24"
+      className="min-h-screen bg-black text-white px-6 py-12"
     >
       <div className="max-w-7xl mx-auto">
         <p className="uppercase tracking-[0.4em] text-[#D4AF37] text-sm">
@@ -26,7 +23,7 @@ export default function HowItWorks({ resetKey }: { resetKey?: number }) {
           instant printed memories. The entire experience is fully automated.
         </p>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
   <div
   className="h-[400px] cursor-pointer [perspective:1000px]"
   onClick={() => setFlippedCard(flippedCard === 0 ? null : 0)}
@@ -210,7 +207,23 @@ export default function HowItWorks({ resetKey }: { resetKey?: number }) {
     </div>
   </div>
 </div>
-</div>
+        </div>
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              window.dispatchEvent(new CustomEvent("show-gallery"));
+
+              document
+                .getElementById("gallery-experiences-slider")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            aria-label="Scroll to Gallery"
+            className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
+          >
+            ↓
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -1,13 +1,15 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import HowItWorksGallerySlider from "@/components/HowItWorksGallerySlider";
+import HowItWorks from "@/components/HowItWorks";
+import GalleryExperiencesSlider from "@/components/GalleryExperiencesSlider";
+
 export default function Home() {
   return (
     <>
       <Navbar />
       <Hero />
-      <HowItWorksGallerySlider />
-      
+      <HowItWorks />
+      <GalleryExperiencesSlider />
     </>
   );
 }

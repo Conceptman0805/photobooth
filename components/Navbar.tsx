@@ -16,35 +16,40 @@ export default function Navbar() {
     Home
   </a>
 
-  <button
-    type="button"
-    onClick={() => {
-      window.dispatchEvent(new CustomEvent("show-how-it-works"));
-      document
-        .getElementById("how-it-works-gallery-slider")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }}
-    className="hover:text-white transition duration-300"
-  >
-    How It Works
-  </button>
+  <a
+  href="#how-it-works"
+  className="hover:text-white transition duration-300"
+>
+  How It Works
+</a>
 
-  <button
-    type="button"
-    onClick={() => {
-      window.dispatchEvent(new CustomEvent("show-gallery"));
-      document
-        .getElementById("how-it-works-gallery-slider")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }}
-    className="hover:text-white transition duration-300"
-  >
-    Gallery
-  </button>
+<button
+  type="button"
+  onClick={() => {
+    window.dispatchEvent(new CustomEvent("show-gallery"));
 
-  <a href="#experiences" className="hover:text-white transition duration-300">
-    Experiences
-  </a>
+    document
+      .getElementById("gallery-experiences-slider")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }}
+  className="hover:text-white transition duration-300"
+>
+  Gallery
+</button>
+
+<button
+  type="button"
+  onClick={() => {
+    window.dispatchEvent(new CustomEvent("show-experiences"));
+
+    document
+      .getElementById("gallery-experiences-slider")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }}
+  className="hover:text-white transition duration-300"
+>
+  Experiences
+</button>
 
 
   <a href="#locations" className="hover:text-white transition duration-300">
