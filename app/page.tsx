@@ -3,6 +3,9 @@ import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import GalleryExperiencesSlider from "@/components/GalleryExperiencesSlider";
 import Locations from "@/components/Locations";
+import FAQ from "@/components/FAQ";
+import AboutUs from "@/components/AboutUs";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -11,6 +14,9 @@ export default function Home() {
       <Hero />
       <HowItWorks />
       <GalleryExperiencesSlider />
+      <FAQ />
+      <AboutUs />
+      <Contact />
       <Locations />
     </>
   );

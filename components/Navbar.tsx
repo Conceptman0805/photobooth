@@ -52,12 +52,13 @@ export default function Navbar() {
 </button>
 
 
-  <a href="#locations" className="hover:text-white transition duration-300">
-    Locations
-  </a>
 
   <a href="#faq" className="hover:text-white transition duration-300">
     FAQ
+  </a>
+
+  <a href="#about" className="hover:text-white transition duration-300">
+    About Us
   </a>
 
   <a href="#contact" className="hover:text-white transition duration-300">

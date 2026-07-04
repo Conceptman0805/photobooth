@@ -97,6 +97,11 @@ export default function Locations() {
           </div>
         </div>
       </div>
+      <footer className="mx-auto mt-24 max-w-7xl border-t border-white/10 pt-8 text-center">
+        <p className="text-sm text-[#D4AF37]">
+          © 2026 FrameLab. All rights reserved.
+        </p>
+      </footer>
     </section>
   );
 }

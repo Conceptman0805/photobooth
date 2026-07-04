@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Gallery from "@/components/Gallery";
 import Experiences from "@/components/Experiences";
 
@@ -8,22 +8,39 @@ export default function GalleryExperiencesSlider() {
   const [activePage, setActivePage] = useState<"gallery" | "experiences">(
     "gallery"
   );
+  const ignoreProgrammaticScroll = useRef(false);
 
   useEffect(() => {
     const showGallery = () => {
+      ignoreProgrammaticScroll.current = true;
       setActivePage("gallery");
+      window.setTimeout(() => {
+        ignoreProgrammaticScroll.current = false;
+      }, 800);
     };
 
     const showExperiences = () => {
+      ignoreProgrammaticScroll.current = true;
       setActivePage("experiences");
+      window.setTimeout(() => {
+        ignoreProgrammaticScroll.current = false;
+      }, 800);
     };
 
     window.addEventListener("show-gallery", showGallery);
     window.addEventListener("show-experiences", showExperiences);
 
+    const handleWheel = () => {
+      if (ignoreProgrammaticScroll.current) return;
+      setActivePage("gallery");
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: true });
+
     return () => {
       window.removeEventListener("show-gallery", showGallery);
       window.removeEventListener("show-experiences", showExperiences);
+      window.removeEventListener("wheel", handleWheel);
     };
   }, []);
 
