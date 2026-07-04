@@ -10,7 +10,7 @@ export default function Gallery() {
           Gallery
         </p>
 
-        <h2 className="text-5xl font-bold mt-4">
+        <h2 className="mt-6 font-serif text-4xl font-bold md:text-5xl">
           Every Picture
           <br />
           Tells a Story.
