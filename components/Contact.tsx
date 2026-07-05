@@ -1,6 +1,118 @@
-
+"use client";
+import { useState, useEffect } from "react";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const [popup, setPopup] = useState({
+    show: false,
+    type: "",
+    message: "",
+  });
+
+  useEffect(() => {
+    if (popup.show) {
+      const timer = setTimeout(() => {
+        setPopup({ show: false, type: "", message: "" });
+      }, 6000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [popup]);
+
+  const playSuccessSound = () => {
+    try {
+      const audio = new Audio("/sounds/success.mp3");
+      audio.volume = 0.25;
+      audio.play().catch(() => {});
+    } catch (e) {}
+  };
+
+  const triggerConfetti = () => {
+    const colors = ["#22c55e", "#eab308", "#60a5fa", "#f97316"];
+
+    for (let i = 0; i < 25; i++) {
+      const confetti = document.createElement("div");
+      confetti.innerHTML = "🎉";
+      confetti.style.position = "fixed";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.top = "-20px";
+      confetti.style.fontSize = Math.random() * 10 + 14 + "px";
+      confetti.style.zIndex = "9999";
+      confetti.style.transition = "all 2s ease-out";
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.style.top = "100vh";
+        confetti.style.opacity = "0";
+        confetti.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+      }, 50);
+
+      setTimeout(() => confetti.remove(), 2100);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    console.log("SUBMIT TRIGGERED");
+    e.preventDefault();
+    setLoading(true);
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      setPopup({
+        show: true,
+        type: "error",
+        message: "Please enter a valid email address ✉️",
+      });
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+        }),
+      });
+
+      await res.json();
+
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+
+      playSuccessSound();
+      triggerConfetti();
+      setPopup({
+        show: true,
+        type: "success",
+        message: "Message sent successfully 🚀",
+      });
+    } catch (err) {
+      setPopup({
+        show: true,
+        type: "error",
+        message: "Failed to send message. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section id="contact" className="min-h-screen bg-black px-6 py-24 text-white">
       <div className="mx-auto max-w-7xl">
@@ -87,7 +199,13 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSubmit(e);
+            }}
+            className="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10"
+          >
             <div>
               <label htmlFor="name" className="text-sm text-gray-300">
                 Name
@@ -97,6 +215,8 @@ export default function Contact() {
                 name="name"
                 type="text"
                 placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 className="mt-3 w-full border-b border-white/20 bg-transparent pb-4 text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
               />
             </div>
@@ -108,8 +228,10 @@ export default function Contact() {
               <input
                 id="email"
                 name="email"
-                type="email"
+                type="text"
                 placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="mt-3 w-full border-b border-white/20 bg-transparent pb-4 text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
               />
             </div>
@@ -123,6 +245,8 @@ export default function Contact() {
                 name="subject"
                 type="text"
                 placeholder="How can we help?"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
                 className="mt-3 w-full border-b border-white/20 bg-transparent pb-4 text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
               />
             </div>
@@ -136,6 +260,8 @@ export default function Contact() {
                 name="message"
                 rows={5}
                 placeholder="Tell us more..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 className="mt-3 w-full resize-none border-b border-white/20 bg-transparent pb-4 text-white outline-none transition placeholder:text-gray-600 focus:border-[#D4AF37]"
               />
             </div>
@@ -144,11 +270,65 @@ export default function Contact() {
               type="submit"
               className="mt-10 w-full rounded-full bg-[#D4AF37] px-6 py-4 font-semibold text-black transition hover:scale-[1.02] hover:bg-white"
             >
-              Send Message →
+              {loading ? "Sending..." : "Send Message →"}
             </button>
           </form>
         </div>
       </div>
+      {popup.show && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div
+            className={`w-[90%] max-w-md rounded-2xl p-6 text-center shadow-2xl animate-fadeIn relative overflow-hidden ${
+              popup.type === "success"
+                ? "bg-black border border-[#D4AF37]"
+                : "bg-black border border-red-500/40"
+            }`}
+          >
+            {popup.type === "error" && (
+              <div
+                className="absolute inset-0 opacity-20 pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 20% 20%, rgba(239,68,68,0.35) 0, transparent 45%), radial-gradient(circle at 80% 30%, rgba(220,38,38,0.25) 0, transparent 40%), radial-gradient(circle at 50% 80%, rgba(185,28,28,0.2) 0, transparent 50%)"
+                }}
+              />
+            )}
+            <div className="relative z-10">
+              <h2 className={`text-xl font-bold text-[#D4AF37] flex items-center justify-center gap-2`}>
+                <span className="text-2xl">
+                  {popup.type === "success" ? "✓" : "✕"}
+                </span>
+                {popup.type === "success" ? "Success" : "Error"}
+              </h2>
+
+              <p className="mt-3 text-[#D4AF37]/90">{popup.message}</p>
+
+              <button
+                onClick={() => setPopup({ show: false, type: "", message: "" })}
+                className="mt-5 rounded-full bg-white px-5 py-2 text-black font-semibold"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      <style jsx>{`
+        .animate-fadeIn {
+          animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.9);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+      `}</style>
     </section>
   );
 }
